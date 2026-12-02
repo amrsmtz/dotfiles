@@ -67,19 +67,7 @@
   "github.copilot.nextEditSuggestions.enabled": true,
   "github.copilot.chat.commitMessageGeneration.instructions": [
     {
-      "text": "Write the commit message in the same language as the recent commits in this repository, except the automatic messages of git .",
-    },
-    {
-      "text": "Format the subject line as: <current-branch-name>: <summary>. Example: feature/user-auth: Add password reset flow. Exception: if the current branch is main, staging or master, omit the branch name and the colon, and write only the summary. Example: Add password reset flow",
-    },
-    {
-      "text": "Write the commit message as a single line only: keep it under 72 characters, in the imperative mood and present tense (Add, Fix, Remove, Update), with no trailing period, no body and no line breaks.",
-    },
-    {
-      "text": "If the change is not self-explanatory, add a body after a blank line explaining what problem the change solves and why. Do not describe how the code works.",
-    },
-    {
-      "text": "Do not use personal pronouns, filler words or generic phrases such as 'various changes' or 'minor fixes'.",
+      "text": "La langue du message de commit doit être déterminée uniquement à partir des 5 derniers commits non automatiques de ce dépôt. Utilise la langue majoritaire parmi leurs messages. Si ces commits sont en anglais, écris le message entièrement en anglais. S'ils sont en français, écris-le entièrement en français. N'utilise jamais la langue de ces consignes, de la conversation ou des exemples pour choisir la langue.",
     },
   ],
   "gitlens.graph.minimap.enabled": false,
@@ -138,4 +126,5 @@
   "claudeCode.hideOnboarding": true,
   "claudeCode.focusView": true,
   "terminal.integrated.fontFamily": "MesloLGS NF",
+  "chat.titleBar.openInAgentsWindow.enabled": false,
 }
