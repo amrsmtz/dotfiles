@@ -128,3 +128,12 @@ eval "$(starship init zsh)"
 
 # Ajout des secrets
 [ -f ~/.secrets ] && source ~/.secrets
+
+# Claude Code : compte Anthropic perso pour esco-ai-team, compte Team ailleurs
+claude() {
+  if [[ "$PWD/" == "$HOME/dev/esco-ai-team/"* ]]; then
+    CLAUDE_CONFIG_DIR="$HOME/.claude-perso" command claude "$@"
+  else
+    command claude "$@"
+  fi
+}
