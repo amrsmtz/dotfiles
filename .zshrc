@@ -82,6 +82,7 @@ alias kamal="bundle exec kamal"
 alias ll="ls -lah"
 alias rspec="bundle exec rspec"
 alias vimrc="vim ~/.vimrc"
+alias wt="cd .claude/worktrees/"
 alias zshrc="vim ~/.zshrc"
 alias zshsource="source ~/.zshrc"
 
