@@ -128,4 +128,5 @@
   "terminal.integrated.fontFamily": "MesloLGS NF",
   "chat.titleBar.openInAgentsWindow.enabled": false,
   "claudeCode.newLook": true,
+  "workbench.startupEditor": "none",
 }
