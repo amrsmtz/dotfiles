@@ -17,7 +17,7 @@ The script installs the missing Homebrew formulas and the MesloLGS NF font, inst
 Zsh configuration: history, completion, aliases, and lazy loading of nvm to keep shell startup fast. The prompt is provided by Starship.
 
 Requirements:
-* Homebrew: `starship`, `zsh-syntax-highlighting`, `rbenv`, and `openjdk`
+* Homebrew: `starship`, `zsh-syntax-highlighting`, `rbenv`, `openjdk`, and `fzf`
 * [nvm](https://github.com/nvm-sh/nvm), installed with its install script in `~/.nvm`
 
 ```bash

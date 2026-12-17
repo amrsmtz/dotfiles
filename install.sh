@@ -16,6 +16,7 @@ LINKS=(
 )
 
 BREW_FORMULAS=(
+  fzf
   openjdk
   rbenv
   starship

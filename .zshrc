@@ -82,9 +82,26 @@ alias kamal="bundle exec kamal"
 alias ll="ls -lah"
 alias rspec="bundle exec rspec"
 alias vimrc="vim ~/.vimrc"
-alias wt="cd .claude/worktrees/"
 alias zshrc="vim ~/.zshrc"
 alias zshsource="source ~/.zshrc"
+
+# Pick a git worktree of the current repo (click, or arrows + enter) and cd into it
+gwt() {
+  local list dir
+  list="$(git worktree list --porcelain)" || return
+  if ! command -v fzf >/dev/null; then
+    echo "gwt: fzf is required (brew install fzf)" >&2
+    return 1
+  fi
+  # One line per worktree: path <tab> folder name <tab> branch
+  dir="$(awk -v OFS='\t' '
+    /^worktree / { path = substr($0, 10); name = path; sub(/.*\//, "", name) }
+    /^branch /   { sub(/^branch refs\/heads\//, ""); print path, name, "[" $0 "]" }
+    /^detached/  { print path, name, "(detached)" }
+  ' <<< "$list" | fzf --delimiter='\t' --with-nth=2.. --accept-nth=1 --tabstop=4 \
+    --height=~50% --layout=reverse --prompt='worktree> ' --bind='left-click:accept')" || return 0
+  cd -- "$dir"
+}
 
 # One alias per git repo in ~/dev: `<repo>` jumps to ~/dev/<repo>.
 # Names already taken by a command, alias or function are skipped.
